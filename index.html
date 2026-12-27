@@ -63,7 +63,7 @@ h2{margin:0;font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:900;
   display:grid;
   grid-template-columns:minmax(0,1fr) 108px;
   gap:14px;
-  align-items:start;
+  align-items:center;
   padding:12px 0;
   border-bottom:1px solid #f3e6d8;
 }
@@ -72,7 +72,7 @@ h2{margin:0;font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:900;
 .item-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
 .price{font-size:14px;font-weight:900;color:var(--chili-deep);white-space:nowrap}
-.desc{font-size:12.5px;color:var(--muted);margin:4px 0 9px;line-height:1.45}
+.desc{font-size:12.5px;color:var(--muted);margin:4px 0 0;line-height:1.45}
 
 .item-right{display:flex;flex-direction:column;align-items:center;gap:8px;width:108px}
 .item-thumb{
@@ -87,15 +87,10 @@ h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
 .item-thumb.no-img .img-fallback{display:flex}
 .item-thumb.no-img img{display:none}
 
-.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.controls label{font-size:12px;font-weight:700;color:#57463c}
-.rame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-bottom:8px}
-.rame-field{display:grid;gap:3px}
-.rame-field label{font-size:11.5px;font-weight:700;color:#57463c}
 select,input,textarea{background:#fff8f2;color:var(--ink);border:1.5px solid #e2c8b0;border-radius:11px;padding:8px 10px;font-family:inherit;font-size:12.5px;min-width:0}
 .qty-wrap{display:inline-flex;align-items:center;border:1.5px solid #e2c8b0;border-radius:10px;overflow:hidden;background:#fff}
-.qty-wrap button{height:32px;width:30px;border:0;background:#fff1e2;color:var(--chili-deep);font-size:17px;font-weight:800;cursor:pointer}
-.qty-wrap input{width:40px;text-align:center;border:0;border-radius:0;background:#fff;font-weight:800;padding:6px 2px;appearance:textfield}
+.qty-wrap button{height:34px;width:34px;border:0;background:#fff1e2;color:var(--chili-deep);font-size:18px;font-weight:800;cursor:pointer}
+.qty-wrap input{width:46px;text-align:center;border:0;border-radius:0;background:#fff;font-weight:800;padding:6px 2px;appearance:textfield}
 .add{
   width:104px;
   background:#fff;color:var(--wa);
@@ -104,7 +99,23 @@ select,input,textarea{background:#fff8f2;color:var(--ink);border:1.5px solid #e2
   transition:.15s ease;
 }
 .add:hover{background:var(--wa);color:#fff}
-.item-note{width:100%;margin-top:8px;font-size:12px;padding:7px 10px}
+
+/* Popup opsi menu saat klik + Tambah */
+.opt-overlay{display:none;position:fixed;inset:0;background:rgba(30,22,18,.62);z-index:1120;padding:14px;overflow:auto;align-items:center;justify-content:center}
+.opt-overlay.show{display:flex}
+.opt-modal{width:min(100%,460px);max-height:92vh;overflow:auto;background:#fffaf5;border:1.5px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow-lg)}
+.opt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+.opt-head h3{font-family:"Fraunces",Georgia,serif;font-size:20px;font-style:italic;font-weight:900}
+.opt-sub{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.opt-close{background:#fff1e2;color:var(--ink);border:1.5px solid #e2c8b0;border-radius:50%;width:34px;height:34px;font-size:21px;line-height:1;cursor:pointer;flex-shrink:0}
+.opt-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.opt-row label{font-size:13px;font-weight:800;color:#4a3b32}
+.opt-field{display:grid;gap:5px;margin:12px 0}
+.opt-field label{font-size:12.5px;font-weight:800;color:#4a3b32}
+.rame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.rame-field{display:grid;gap:3px}
+.rame-field label{font-size:11.5px;font-weight:700;color:#57463c}
+.opt-submit{width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px 16px;background:linear-gradient(135deg,#22c55e,var(--wa));color:#fff;font-size:14.5px;font-weight:900;cursor:pointer}
 
 .cart-fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(calc(100% - 24px),560px);z-index:900;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#1e1612,#3b1d12);border:2px solid var(--mango);border-radius:999px;padding:12px 18px;color:#fff;font-weight:800;font-size:15px;box-shadow:0 16px 36px rgba(30,22,18,.34);cursor:pointer}
 .cart-fab-left{display:flex;align-items:center;gap:8px}
@@ -154,7 +165,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
 <body>
 <div class="topbar">
   <a class="brand-logo" href="#top" aria-label="Yosimie Mie Pedas">
-    <img id="brandLogoImg" src="https://lh3.google.com/u/0/d/1iuZCKKAFue9NmzbVIuyrIWnntqqnx261=w2000-h3048-iv1?auditContext=forDisplay" class="ndfHFb-c4YZDc-HiaYvf-RJLb9c" alt="Menampilkan Logo Tipografi YOSIMIE MIE PEDAS Berapi.png" alt="Logo Yosimie Mie Pedas">
+    <img id="brandLogoImg" src="https://lh3.google.com/u/0/d/1iuZCKKAFue9NmzbVIuyrIWnntqqnx261=w2000-h3048-iv1?auditContext=forDisplay" alt="Logo Yosimie Mie Pedas">
   </a>
   <button type="button" class="cat-btn" id="catLaunchBtn" onclick="openCatPopup()">
     ☰ Kategori <span id="activeCatLabel"></span>
@@ -182,6 +193,33 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;pad
   <section id="sec-makanan"><div class="sec-head"><h2>🍜 Makanan</h2><span class="sec-tag">5 menu</span></div><div id="makanan" class="go-list"></div></section>
   <section id="sec-tambahan"><div class="sec-head"><h2>➕ Topping</h2><span class="sec-tag">5 menu</span></div><div id="tambahan" class="go-list"></div></section>
   <section id="sec-minuman"><div class="sec-head"><h2>🥤 Minuman</h2><span class="sec-tag">6 menu</span></div><div id="minuman" class="go-list"></div></section>
+
+  <!-- Popup Opsi Menu (Jumlah, Level Pedas, Catatan) -->
+  <div class="opt-overlay" id="optOverlay" onclick="optOverlayClose(event)">
+    <div class="opt-modal" role="dialog" aria-modal="true" aria-labelledby="optTitle">
+      <div class="opt-head">
+        <div>
+          <h3 id="optTitle">Pilih Opsi Menu</h3>
+          <div class="opt-sub" id="optDesc"></div>
+        </div>
+        <button type="button" class="opt-close" onclick="closeOptPopup()" aria-label="Tutup opsi menu">×</button>
+      </div>
+      <div id="optSpicyWrap"></div>
+      <div class="opt-row">
+        <label for="optQty">Jumlah</label>
+        <div class="qty-wrap">
+          <button type="button" onclick="changeOptQty(-1)">−</button>
+          <input id="optQty" type="number" min="1" max="99" value="1">
+          <button type="button" onclick="changeOptQty(1)">+</button>
+        </div>
+      </div>
+      <div class="opt-field">
+        <label for="optNote">Catatan untuk menu ini (opsional)</label>
+        <input id="optNote" maxlength="180" placeholder="Contoh: tanpa bawang goreng, kuah dipisah">
+      </div>
+      <button type="button" class="opt-submit" id="optSubmitBtn" onclick="confirmAddFromPopup()">Masukkan ke Keranjang</button>
+    </div>
+  </div>
 
   <div class="cart-overlay" id="cartOverlay" onclick="overlayClose(event)">
     <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
@@ -232,8 +270,7 @@ const doubleLevels=[
   {name:"Level 5 — Extra Pedas (+Rp4.000)",fee:4000}
 ];
 
-/* Caption disamakan dengan katalog web GoFood Yosimie Mie Pedas, Jambi.
-   Isi URL foto/CDN resmi Anda pada properti img bila ingin menampilkan gambar. */
+/* Caption disamakan dengan katalog web GoFood Yosimie Mie Pedas, Jambi. */
 const data={
   paket:[
     {id:"ph",name:"Paket Hemat",price:17000,desc:"Mie Goreng Yosimie + Kerupuk + Topping (Nugget/Sosis/Telur) + Es Nutrisari (Tulis Level Kepedasanmu)",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/329cc3a7-1d20-40a4-a116-9d255ba620ce_Go-Biz_20261227_140544.jpeg?auto=format"},
@@ -269,7 +306,7 @@ const sanitizeLine=s=>String(s||"").replace(/\s+/g," ").trim();
 function findCatalogItem(group,id){if(group&&data[group]){const f=data[group].find(x=>x.id===id);if(f)return f}for(const g of Object.keys(data)){const f=data[g].find(x=>x.id===id);if(f)return f}return null}
 function getLevelsForItem(item){return Array.isArray(item?.levels)?item.levels:defaultLevels}
 
-let cart=loadCart(),toastTimer=null;
+let cart=loadCart(),toastTimer=null,activeOptionContext=null;
 function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800)}
 function openCatPopup(){catOverlay.classList.add("show")}
 function closeCatPopup(){catOverlay.classList.remove("show");catLaunchBtn.focus()}
@@ -310,74 +347,89 @@ function saveCustomer(){writeStore(CUSTOMER_KEY,JSON.stringify({nama:nama.value.
 
 function renderCatalog(group){
   const target=document.getElementById(group);
-  target.innerHTML=data[group].map(item=>{
-    const lvl=getLevelsForItem(item);
-    let spicyHtml="";
-    if(item.multiLevels){
-      const opts=lvl.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("");
-      spicyHtml=`
-        <div class="rame-grid">
-          ${Array.from({length:item.multiLevels},(_,k)=>`
-            <div class="rame-field">
-              <label for="lvl-${item.id}-${k+1}">Mi ${k+1}:</label>
-              <select id="lvl-${item.id}-${k+1}">${opts}</select>
-            </div>`).join("")}
-        </div>`;
-    }else if(item.spicy){
-      spicyHtml=`
-        <div class="controls" style="margin-bottom:8px">
-          <label for="lvl-${item.id}">Level pedas:</label>
-          <select id="lvl-${item.id}">${lvl.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("")}</select>
-        </div>`;
-    }
-    return `
-      <div class="item">
-        <div class="item-body">
-          <div class="item-title-row">
-            <h3>${item.name}</h3>
-            <span class="price">${rupiah(item.price)}</span>
-          </div>
-          ${item.desc?`<div class="desc">${item.desc}</div>`:`<div class="desc" style="margin-bottom:6px"></div>`}
-          ${spicyHtml}
-          <div class="controls">
-            <label for="qty-${item.id}">Jumlah:</label>
-            <div class="qty-wrap">
-              <button type="button" onclick="changeQty('${item.id}',-1)">−</button>
-              <input id="qty-${item.id}" type="number" min="1" max="99" value="1">
-              <button type="button" onclick="changeQty('${item.id}',1)">+</button>
-            </div>
-          </div>
-          <input class="item-note" id="note-${item.id}" maxlength="180" placeholder="Catatan untuk menu ini (opsional)">
+  target.innerHTML=data[group].map(item=>`
+    <div class="item">
+      <div class="item-body">
+        <div class="item-title-row">
+          <h3>${item.name}</h3>
+          <span class="price">${rupiah(item.price)}</span>
         </div>
-        <div class="item-right">
-          <div class="item-thumb ${item.img?"":"no-img"}">
-            ${item.img?`<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.classList.add('no-img')">`:""}
-            <div class="img-fallback">Foto<br>${item.name}</div>
-          </div>
-          <button type="button" class="add" onclick="addItem('${group}','${item.id}')">+ Tambah</button>
+        ${item.desc?`<div class="desc">${item.desc}</div>`:""}
+      </div>
+      <div class="item-right">
+        <div class="item-thumb ${item.img?"":"no-img"}">
+          ${item.img?`<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.classList.add('no-img')">`:""}
+          <div class="img-fallback">Foto<br>${item.name}</div>
         </div>
-      </div>`;
-  }).join("");
+        <button type="button" class="add" onclick="openOptionPopup('${group}','${item.id}',this)">+ Tambah</button>
+      </div>
+    </div>`).join("");
 }
 ["paket","makanan","tambahan","minuman"].forEach(renderCatalog);
 
-function changeQty(id,d){const el=document.getElementById("qty-"+id);el.value=Math.max(1,Math.min(99,(parseInt(el.value,10)||1)+d))}
-
-function addItem(group,id){
-  const item=data[group].find(x=>x.id===id);
+function openOptionPopup(group,id,triggerEl){
+  const item=data[group]?.find(x=>x.id===id);
   if(!item)return;
-  const qEl=document.getElementById("qty-"+id),nEl=document.getElementById("note-"+id);
-  const qty=Math.max(1,Math.min(99,parseInt(qEl.value,10)||1));
+  activeOptionContext={group,id,triggerEl};
+  optTitle.textContent=`${item.name} • ${rupiah(item.price)}`;
+  optDesc.textContent=item.desc||"Pilih jumlah dan catatan pesanan Anda.";
+  optQty.value=1;
+  optNote.value="";
+
   const lvl=getLevelsForItem(item);
-  const note=sanitizeLine(nEl.value).slice(0,180);
+  if(item.multiLevels){
+    const opts=lvl.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("");
+    optSpicyWrap.innerHTML=`
+      <div class="opt-field">
+        <label>Level pedas tiap porsi</label>
+        <div class="rame-grid">
+          ${Array.from({length:item.multiLevels},(_,k)=>`
+            <div class="rame-field">
+              <label for="opt-lvl-${k+1}">Mi ${k+1}:</label>
+              <select id="opt-lvl-${k+1}">${opts}</select>
+            </div>`).join("")}
+        </div>
+      </div>`;
+  }else if(item.spicy){
+    optSpicyWrap.innerHTML=`
+      <div class="opt-field">
+        <label for="opt-lvl">Level pedas</label>
+        <select id="opt-lvl">${lvl.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("")}</select>
+      </div>`;
+  }else{
+    optSpicyWrap.innerHTML="";
+  }
+
+  optOverlay.classList.add("show");
+  optQty.focus();
+}
+
+function closeOptPopup(){
+  optOverlay.classList.remove("show");
+  const btn=activeOptionContext?.triggerEl;
+  activeOptionContext=null;
+  if(btn&&btn.isConnected)btn.focus();
+}
+function optOverlayClose(e){if(e.target.id==="optOverlay")closeOptPopup()}
+function changeOptQty(d){optQty.value=Math.max(1,Math.min(99,(parseInt(optQty.value,10)||1)+d))}
+
+function confirmAddFromPopup(){
+  if(!activeOptionContext)return;
+  const {group,id}=activeOptionContext;
+  const item=data[group]?.find(x=>x.id===id);
+  if(!item)return;
+
+  const qty=Math.max(1,Math.min(99,parseInt(optQty.value,10)||1));
+  const lvl=getLevelsForItem(item);
+  const note=sanitizeLine(optNote.value).slice(0,180);
 
   let level=null,levelsArr=null;
   if(item.multiLevels){
     levelsArr=Array.from({length:item.multiLevels},(_,k)=>
-      Math.min(lvl.length-1,Math.max(0,parseInt(document.getElementById(`lvl-${id}-${k+1}`).value,10)||0))
+      Math.min(lvl.length-1,Math.max(0,parseInt(document.getElementById(`opt-lvl-${k+1}`).value,10)||0))
     );
   }else if(item.spicy){
-    level=Math.min(lvl.length-1,Math.max(0,parseInt(document.getElementById("lvl-"+id).value,10)||0));
+    level=Math.min(lvl.length-1,Math.max(0,parseInt(document.getElementById("opt-lvl").value,10)||0));
   }
 
   const keyLevels=levelsArr?levelsArr.join(","):String(level);
@@ -385,7 +437,10 @@ function addItem(group,id){
   if(ex)ex.qty=Math.min(99,ex.qty+qty);
   else cart.push({id:item.id,group,name:item.name,price:item.price,portions:item.portions||1,spicy:Boolean(item.spicy),multiLevels:item.multiLevels||0,qty,level,levels:levelsArr,note});
 
-  qEl.value=1;nEl.value="";saveCart();renderCart();showToast(`${item.name} ditambahkan`);
+  saveCart();
+  renderCart();
+  closeOptPopup();
+  showToast(`${item.name} ditambahkan`);
 }
 
 function getCartLevelLabel(x){
@@ -443,7 +498,7 @@ function renderCart(){
 function openCart(){cartOverlay.classList.add("show");nama.focus()}
 function closeCart(){cartOverlay.classList.remove("show");cartLaunchBtn.focus()}
 function overlayClose(e){if(e.target.id==="cartOverlay")closeCart()}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(cartOverlay.classList.contains("show"))closeCart();else if(catOverlay.classList.contains("show"))closeCatPopup()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(optOverlay.classList.contains("show"))closeOptPopup();else if(cartOverlay.classList.contains("show"))closeCart();else if(catOverlay.classList.contains("show"))closeCatPopup()}});
 
 function buildOrderMessage(){
   const t=computeTotals();
