@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu Online Yosimie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,800;0,9..144,900;1,9..144,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff8f0;--surface:#ffffff;--ink:#1e1612;--muted:#6c5c52;--line:#ead8c6;
+  --chili:#e63922;--chili-deep:#b91c1c;--mango:#ff9f1c;--lemon:#ffd166;--wa:#16a34a;
+  --shadow:0 10px 26px rgba(62,28,10,.07);--shadow-lg:0 24px 60px rgba(30,22,18,.22);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{
+  margin:0;padding-bottom:96px;
+  background:radial-gradient(900px 420px at 85% -5%,rgba(255,159,28,.18),transparent 60%),var(--bg);
+  color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+
+/* Top bar tipis: logo di kiri, popup kategori di kanan */
+.topbar{
+  position:sticky;top:0;z-index:850;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:10px 16px;
+  background:rgba(255,248,240,.94);backdrop-filter:blur(10px);
+  border-bottom:1.5px solid var(--line);
+}
+.brand-logo{display:flex;align-items:center;text-decoration:none;min-height:40px}
+.brand-logo img{height:42px;width:auto;max-width:200px;object-fit:contain;display:block;filter:drop-shadow(0 3px 8px rgba(185,28,28,.18))}
+.cat-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  background:#fff;color:var(--ink);
+  border:1.5px solid #e2c8b0;border-radius:999px;
+  padding:8px 14px;font-size:13px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 12px rgba(62,28,10,.07);
+}
+.cat-btn:hover{border-color:var(--chili);color:var(--chili-deep)}
+
+/* Popup Pilihan Kategori */
+.cat-overlay{display:none;position:fixed;inset:0;background:rgba(30,22,18,.58);z-index:1050;padding:14px;align-items:flex-start;justify-content:center}
+.cat-overlay.show{display:flex}
+.cat-modal{margin-top:58px;width:min(100%,420px);background:#fffaf5;border:1.5px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow-lg)}
+.cat-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cat-head strong{font-family:"Fraunces",Georgia,serif;font-size:19px;font-style:italic}
+.cat-close{background:#fff1e2;color:var(--ink);border:1.5px solid #e2c8b0;border-radius:50%;width:32px;height:32px;font-size:20px;line-height:1;cursor:pointer}
+.cat-list{display:grid;gap:8px}
+.cat-option{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;background:#fff;color:var(--ink);border:1.5px solid #ead8c6;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer}
+.cat-option:hover{border-color:var(--chili);background:#fff3eb;color:var(--chili-deep)}
+.cat-option span:last-child{font-size:12px;color:var(--muted);font-weight:700}
+
+main{max-width:920px;margin:auto;padding:18px 16px 12px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:72px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1.5px solid #f2dfd0}
+h2{margin:0;font-family:"Fraunces",Georgia,serif;font-size:21px;font-weight:900;font-style:italic;color:var(--ink)}
+.sec-tag{font-size:11px;font-weight:800;color:var(--chili);background:#fff1eb;border:1px solid #ffd4c7;padding:4px 10px;border-radius:999px}
+
+/* Gaya list ala aplikasi Gojek: thumbnail kotak di samping */
+.go-list{display:grid;gap:12px}
+.item{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 108px;
+  gap:14px;
+  align-items:start;
+  padding:12px 0;
+  border-bottom:1px solid #f3e6d8;
+}
+.item:last-child{border-bottom:0;padding-bottom:0}
+.item-body{min-width:0}
+.item-title-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.price{font-size:14px;font-weight:900;color:var(--chili-deep);white-space:nowrap}
+.desc{font-size:12.5px;color:var(--muted);margin:4px 0 9px;line-height:1.45}
+
+.item-right{display:flex;flex-direction:column;align-items:center;gap:8px;width:108px}
+.item-thumb{
+  position:relative;width:104px;height:104px;border-radius:14px;
+  overflow:hidden;background:#fff1e2;border:1px solid #ead8c6;flex-shrink:0;
+}
+.item-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.item-thumb .img-fallback{
+  display:none;position:absolute;inset:0;align-items:center;justify-content:center;
+  font-size:10.5px;font-weight:700;color:var(--muted);padding:6px;text-align:center;line-height:1.25;
+}
+.item-thumb.no-img .img-fallback{display:flex}
+.item-thumb.no-img img{display:none}
+
+.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.controls label{font-size:12px;font-weight:700;color:#57463c}
+.rame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-bottom:8px}
+.rame-field{display:grid;gap:3px}
+.rame-field label{font-size:11.5px;font-weight:700;color:#57463c}
+select,input,textarea{background:#fff8f2;color:var(--ink);border:1.5px solid #e2c8b0;border-radius:11px;padding:8px 10px;font-family:inherit;font-size:12.5px;min-width:0}
+.qty-wrap{display:inline-flex;align-items:center;border:1.5px solid #e2c8b0;border-radius:10px;overflow:hidden;background:#fff}
+.qty-wrap button{height:32px;width:30px;border:0;background:#fff1e2;color:var(--chili-deep);font-size:17px;font-weight:800;cursor:pointer}
+.qty-wrap input{width:40px;text-align:center;border:0;border-radius:0;background:#fff;font-weight:800;padding:6px 2px;appearance:textfield}
+.add{
+  width:104px;
+  background:#fff;color:var(--wa);
+  border:1.8px solid var(--wa);border-radius:10px;
+  font-weight:900;font-size:12.5px;padding:7px 10px;cursor:pointer;
+  transition:.15s ease;
+}
+.add:hover{background:var(--wa);color:#fff}
+.item-note{width:100%;margin-top:8px;font-size:12px;padding:7px 10px}
+
+.cart-fab{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(calc(100% - 24px),560px);z-index:900;display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#1e1612,#3b1d12);border:2px solid var(--mango);border-radius:999px;padding:12px 18px;color:#fff;font-weight:800;font-size:15px;box-shadow:0 16px 36px rgba(30,22,18,.34);cursor:pointer}
+.cart-fab-left{display:flex;align-items:center;gap:8px}
+.cart-fab span.badge{background:var(--mango);color:#1e1612;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:900}
+.cart-fab-total{background:rgba(255,255,255,.14);padding:4px 12px;border-radius:999px;color:var(--lemon);font-weight:900;font-size:14px}
+
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(30,22,18,.62);z-index:1000;padding:12px;overflow:auto;align-items:center;justify-content:center}
+.cart-overlay.show{display:flex}
+.cart-drawer{position:relative;width:min(100%,560px);max-height:94vh;overflow:auto;background:#fffaf5;color:var(--ink);border:1.5px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow-lg)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.cart-close{background:#fff1e2;color:var(--ink);border:1.5px solid #e2c8b0;border-radius:50%;width:36px;height:36px;font-size:22px;cursor:pointer}
+.cart-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:10px;background:#fff1e2;padding:8px 12px;border-radius:12px}
+.btn-link{background:none;border:0;color:var(--chili-deep);font-weight:700;text-decoration:underline;cursor:pointer;padding:0;font-size:12px}
+.cartline{padding:11px 0;border-bottom:1px dashed #e3cdb8;font-size:13px}
+.cartline-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cartline small{display:block;color:var(--muted);margin-top:3px}
+.cartline-actions{margin-top:8px}
+.mini-qty{display:inline-flex;align-items:center;border:1.5px solid #e2c8b0;border-radius:10px;overflow:hidden;background:#fff}
+.mini-qty button{width:30px;height:30px;border:0;background:#fff1e2;color:var(--chili-deep);font-size:16px;font-weight:800;cursor:pointer}
+.mini-qty span{min-width:30px;text-align:center;font-weight:800}
+.remove{background:#fff0ed;border:1px solid #fecaca;border-radius:8px;color:#dc2626;font-size:16px;font-weight:800;cursor:pointer;padding:2px 8px}
+.summary{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px;font-size:13px}
+.summary-row{display:flex;justify-content:space-between;margin:5px 0;color:var(--muted);font-weight:600}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;color:var(--chili-deep);padding-top:8px;margin-top:6px;border-top:1.5px dashed #ead8c6}
+.formrow{display:grid;gap:5px;margin:10px 0}
+.formrow label{font-size:12px;font-weight:700;color:#4a3b32}
+.formrow input,.formrow textarea,.formrow select{width:100%;background:#fff}
+.checkout-actions{display:grid;gap:8px;margin-top:12px}
+.wa{width:100%;border:0;border-radius:14px;padding:14px;background:linear-gradient(135deg,#22c55e,var(--wa));color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+.btn-sec{width:100%;border:1.5px solid #e2c8b0;border-radius:12px;padding:10px;background:#fff;color:var(--ink);font-size:13px;font-weight:800;cursor:pointer}
+.hint{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px;text-align:center}
+.empty{color:var(--muted);text-align:center;padding:20px;background:#fff;border:1.5px dashed #e5d2c0;border-radius:16px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%) translateY(20px);background:#1e1612;color:#fff;border:1.5px solid var(--mango);border-radius:999px;padding:9px 18px;font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:.22s ease;z-index:1200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;font-weight:600;padding:18px}
+
+@media(max-width:600px){
+  .item{grid-template-columns:minmax(0,1fr) 94px;gap:10px}
+  .item-right{width:94px}
+  .item-thumb{width:92px;height:92px}
+  .add{width:92px}
+  .rame-grid{grid-template-columns:1fr}
+  .brand-logo img{height:36px;max-width:165px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="brand-logo" href="#top" aria-label="Yosimie Mie Pedas">
+    <img id="brandLogoImg" src="https://lh3.google.com/u/0/d/1iuZCKKAFue9NmzbVIuyrIWnntqqnx261=w2000-h3048-iv1?auditContext=forDisplay" class="ndfHFb-c4YZDc-HiaYvf-RJLb9c" alt="Menampilkan Logo Tipografi YOSIMIE MIE PEDAS Berapi.png" alt="Logo Yosimie Mie Pedas">
+  </a>
+  <button type="button" class="cat-btn" id="catLaunchBtn" onclick="openCatPopup()">
+    ☰ Kategori <span id="activeCatLabel"></span>
+  </button>
+</div>
+
+<div class="cat-overlay" id="catOverlay" onclick="catOverlayClose(event)">
+  <div class="cat-modal" role="dialog" aria-modal="true" aria-label="Pilih Kategori Menu">
+    <div class="cat-head">
+      <strong>Pilih Kategori</strong>
+      <button type="button" class="cat-close" onclick="closeCatPopup()" aria-label="Tutup kategori">×</button>
+    </div>
+    <div class="cat-list">
+      <button type="button" class="cat-option" onclick="jumpToCat('all','Semua')"><span>🍽️ Semua Menu</span><span>4 kategori</span></button>
+      <button type="button" class="cat-option" onclick="jumpToCat('sec-paket','Paket')"><span>🔥 Paket</span><span>3 menu</span></button>
+      <button type="button" class="cat-option" onclick="jumpToCat('sec-makanan','Makanan')"><span>🍜 Makanan</span><span>5 menu</span></button>
+      <button type="button" class="cat-option" onclick="jumpToCat('sec-tambahan','Topping')"><span>➕ Topping</span><span>5 menu</span></button>
+      <button type="button" class="cat-option" onclick="jumpToCat('sec-minuman','Minuman')"><span>🥤 Minuman</span><span>6 menu</span></button>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <section id="sec-paket"><div class="sec-head"><h2>🔥 Paket</h2><span class="sec-tag">3 menu</span></div><div id="paket" class="go-list"></div></section>
+  <section id="sec-makanan"><div class="sec-head"><h2>🍜 Makanan</h2><span class="sec-tag">5 menu</span></div><div id="makanan" class="go-list"></div></section>
+  <section id="sec-tambahan"><div class="sec-head"><h2>➕ Topping</h2><span class="sec-tag">5 menu</span></div><div id="tambahan" class="go-list"></div></section>
+  <section id="sec-minuman"><div class="sec-head"><h2>🥤 Minuman</h2><span class="sec-tag">6 menu</span></div><div id="minuman" class="go-list"></div></section>
+
+  <div class="cart-overlay" id="cartOverlay" onclick="overlayClose(event)">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-head"><h2 id="cartTitle">🛒 Pesanan Anda</h2><button type="button" class="cart-close" onclick="closeCart()">×</button></div>
+      <div class="cart-meta"><span id="statusLabel">Siap kirim WA</span><button type="button" class="btn-link" onclick="clearCart()">Kosongkan keranjang</button></div>
+      <div id="cartItems"></div>
+      <div class="summary">
+        <div class="summary-row"><span>Subtotal menu</span><span id="subtotalMenu">Rp0</span></div>
+        <div class="summary-row"><span>Biaya level pedas</span><span id="subtotalSpicy">Rp0</span></div>
+        <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+      </div>
+      <div class="formrow"><label for="nama">Nama pemesan *</label><input id="nama" maxlength="80" placeholder="Nama Anda"></div>
+      <div class="formrow"><label for="layanan">Metode pesanan</label><select id="layanan"><option value="Ambil sendiri (Takeaway)">Ambil sendiri (Takeaway)</option><option value="Antar ke alamat (ongkir menyusul)">Antar ke alamat (ongkir menyusul)</option></select></div>
+      <div class="formrow"><label for="bayar">Metode pembayaran</label><select id="bayar"><option value="Tunai">Tunai</option><option value="QRIS">QRIS</option><option value="Transfer Bank">Transfer Bank</option></select></div>
+      <div class="formrow"><label for="alamat">Alamat / patokan (opsional)</label><textarea id="alamat" rows="2" maxlength="220"></textarea></div>
+      <div class="formrow"><label for="catatan">Catatan pesanan (opsional)</label><textarea id="catatan" rows="2" maxlength="220"></textarea></div>
+      <div class="checkout-actions">
+        <button type="button" class="wa" onclick="sendWA()">Kirim Pesanan via WhatsApp</button>
+        <button type="button" class="btn-sec" onclick="copyOrderText()">Salin Ringkasan Pesanan</button>
+      </div>
+      <p class="hint">Pesanan diarahkan ke WhatsApp Yosimie (0852-1994-1001).</p>
+    </aside>
+  </div>
+</main>
+<button type="button" class="cart-fab" id="cartLaunchBtn" onclick="openCart()"><span class="cart-fab-left">🛒 Keranjang <span class="badge" id="cartCount">0</span></span><span class="cart-fab-total" id="fabTotal">Rp0</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer>YOSIMIE MIE PEDAS • Terima kasih telah memesan ❤️</footer>
+<script>
+const WA_NUMBER="6285219941001",STORAGE_KEY="yosimie_cart_v3",CUSTOMER_KEY="yosimie_customer_v1";
+const memStore={};
+function readStore(k){try{return localStorage.getItem(k)}catch{return memStore[k]||null}}
+function writeStore(k,v){try{localStorage.setItem(k,v)}catch{memStore[k]=v}}
+
+const defaultLevels=[
+  {name:"Level 0 — Tidak Pedas",fee:0},
+  {name:"Level 1 — Original",fee:0},
+  {name:"Level 2 — Sedikit Pedas",fee:0},
+  {name:"Level 3 — Pedas",fee:0},
+  {name:"Level 4 — Sangat Pedas (+Rp1.000/porsi)",fee:1000},
+  {name:"Level 5 — Extra Pedas (+Rp2.000/porsi)",fee:2000}
+];
+const doubleLevels=[
+  {name:"Level 0 — Tidak Pedas",fee:0},
+  {name:"Level 1 — Original",fee:0},
+  {name:"Level 2 — Sedikit Pedas",fee:0},
+  {name:"Level 3 — Pedas",fee:0},
+  {name:"Level 4 — Sangat Pedas (+Rp2.000)",fee:2000},
+  {name:"Level 5 — Extra Pedas (+Rp4.000)",fee:4000}
+];
+
+/* Caption disamakan dengan katalog web GoFood Yosimie Mie Pedas, Jambi.
+   Isi URL foto/CDN resmi Anda pada properti img bila ingin menampilkan gambar. */
+const data={
+  paket:[
+    {id:"ph",name:"Paket Hemat",price:17000,desc:"Mie Goreng Yosimie + Kerupuk + Topping (Nugget/Sosis/Telur) + Es Nutrisari (Tulis Level Kepedasanmu)",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/329cc3a7-1d20-40a4-a116-9d255ba620ce_Go-Biz_20261227_140544.jpeg?auto=format"},
+    {id:"ps",name:"Paket Spesial",price:20000,desc:"Mie Goreng Yosimie Dengan Topping Lengkap Telur, Sosis, Nugget",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/5f74d237-8c6e-4646-9722-23f4b1368aef_Go-Biz_20261227_140616.jpeg?auto=format"},
+    {id:"pr",name:"Paket Rame Rame",price:36000,desc:"4 x Mie Goreng Yosimie + Kerupuk",portions:4,spicy:true,multiLevels:4,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/c56d2fca-4952-4e58-aa15-f2f003b10a10_Go-Biz_20220805_084329.jpeg?auto=format"}
+  ],
+  makanan:[
+    {id:"mg",name:"Mie Goreng Yosimie",price:10000,desc:"Mie goreng yosimie + kerupuk",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/ab8f0455-b983-4d06-b691-53f890c2db03_Go-Biz_20261227_141017.jpeg?auto=format"},
+    {id:"mgd",name:"Mie Goreng Yosimie Double",price:18000,desc:"Mi Goreng Yosimie Double + Kerupuk",portions:1,spicy:true,levels:doubleLevels,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/34e20f21-b983-45fd-aebe-655c23c9b58f_Go-Biz_20261227_141130.jpeg?auto=format"},
+    {id:"md",name:"Mie Dok Dok Yosimie",price:15000,desc:"Mie yang dioseng dengan Telur + Kerupuk",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/3c242a5c-d6ff-4954-856a-a818d765bcde_Go-Biz_20211102_100314.jpeg?auto=format"},
+    {id:"mr",name:"Mie Rebus",price:10000,desc:"Mie rebus pakek kuah",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/6cf056f7-49bf-4abc-89cf-3ea8f5f3862b_Go-Biz_20211102_100131.jpeg?auto=format"},
+    {id:"ng",name:"Nasi Goreng Kampung Ikan Teri",price:14000,desc:"Cobain yuk menu baru kami, nasi gorneg kampung ikan teri. Dengan rasi yang gurih asin, cocok untuk menu sarapan, makan siang ataupun makan malam",portions:1,spicy:true,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/8eb2b69e-1713-42c5-8001-1702de528343_Go-Biz_20261227_140448.jpeg?auto=format"}
+  ],
+  tambahan:[
+    {id:"tc",name:"Telur Dadar / Ceplok",price:4000,desc:"Terbuat dari telor",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e3f0956b-6503-4cec-93e5-2e7c6dcc8d44_Go-Biz_20211102_100454.jpeg?auto=format"},
+    {id:"so",name:"Sosis Goreng",price:4000,desc:"Terbuat dari sosis",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/5d1edd7f-3651-43ce-a095-491da32b8aa3_Go-Biz_20211102_100526.jpeg?auto=format"},
+    {id:"nu",name:"Nugget",price:4000,desc:"3 Potong Nugget",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/e9c3050e-0e27-4708-8d81-e4edf5dc61dd_67fd6d30-caf9-4825-966a-e2c319e58c29_Go-Biz_20190814_205459.jpeg?auto=format"},
+    {id:"ke",name:"Kerupuk",price:1000,desc:"Kerupuk",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/10e78f2c-0b7c-4df7-aff7-aea8d5bc334a_Go-Biz_20211201_074024.jpeg?auto=format"},
+    {id:"np",name:"Nasi",price:6000,desc:"Nasi",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/f67c09ab-986f-4590-b363-293cfa24c700_fd4dab7b-c6f5-4958-9c0f-866abdbebf55_Go-Biz_20190722_125811.jpeg?auto=format"}
+  ],
+  minuman:[
+    {id:"en",name:"Es Jeruk Nutrisari",price:5000,desc:"",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/5e5e3d6d-818b-4813-95e7-ee2b0a259baf_Go-Biz_20220528_000806.jpeg?auto=format"},
+    {id:"et",name:"Es Teh",price:5000,desc:"",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/cae1978d-0699-4562-81d2-e0ae0f95d939_6f0e3b29-9503-42cd-a126-b0346a4ad528_Go-Biz_20190820_074926.jpeg?auto=format"},
+    {id:"es",name:"Es Susu",price:5000,desc:"",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/8f899db3-22d3-4a22-856c-9b9696f1a403_Go-Biz_20211201_074107.jpeg?auto=format"},
+    {id:"ko",name:"Kopi Hitam",price:5000,desc:"",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/2f9e70f7-2b3e-4af4-8d9e-17e086035f56_7c29f626-6773-4dab-9b89-2c44c3bb130d_Go-Biz_20190908_111356.jpeg?auto=format"},
+    {id:"am6",name:"Air Mineral Botol 600ml",price:5000,desc:"",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/37a745ba-c2e0-418d-8bf8-10ec300f4668_3c0de76e-d9a5-4640-9b0d-58751a08aa81_Go-Biz_20191009_211320.jpeg?auto=format"},
+    {id:"am15",name:"Air Mineral Botol 1, 5 L",price:7000,desc:"",portions:1,spicy:false,img:"https://i.gojekapi.com/darkroom/gofood-indonesia/v2/images/uploads/28c1a3d6-a4f1-4d34-ad0a-01b215842bf0_dba78c39-c942-41af-9051-1886354e8a11_Go-Biz_20191009_211337.jpeg?auto=format"}
+  ]
+};
+
+const rupiah=n=>"Rp"+Number(n||0).toLocaleString("id-ID");
+const sanitizeLine=s=>String(s||"").replace(/\s+/g," ").trim();
+function findCatalogItem(group,id){if(group&&data[group]){const f=data[group].find(x=>x.id===id);if(f)return f}for(const g of Object.keys(data)){const f=data[g].find(x=>x.id===id);if(f)return f}return null}
+function getLevelsForItem(item){return Array.isArray(item?.levels)?item.levels:defaultLevels}
+
+let cart=loadCart(),toastTimer=null;
+function showToast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),1800)}
+function openCatPopup(){catOverlay.classList.add("show")}
+function closeCatPopup(){catOverlay.classList.remove("show");catLaunchBtn.focus()}
+function catOverlayClose(e){if(e.target.id==="catOverlay")closeCatPopup()}
+function jumpToCat(id,label){
+  activeCatLabel.textContent=label;
+  closeCatPopup();
+  if(id==="all"){window.scrollTo({top:0,behavior:"smooth"});return}
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function loadCart(){
+  try{
+    const raw=JSON.parse(readStore(STORAGE_KEY)||"[]");
+    if(!Array.isArray(raw))return[];
+    return raw.filter(x=>x&&x.id&&Number(x.qty)>0).map(x=>{
+      const cat=findCatalogItem(x.group,x.id),lvl=getLevelsForItem(cat);
+      const levelsArr=Array.isArray(x.levels)?x.levels.slice(0,cat?.multiLevels||4).map(v=>Math.min(lvl.length-1,Math.max(0,parseInt(v,10)||0))):null;
+      return{
+        id:x.id,group:x.group,name:cat?cat.name:x.name,
+        price:cat?cat.price:(Number(x.price)||0),
+        portions:cat?(cat.portions||1):(Number(x.portions)||1),
+        spicy:cat?Boolean(cat.spicy):Boolean(x.spicy),
+        multiLevels:cat?.multiLevels||0,
+        qty:Math.min(99,Math.max(1,parseInt(x.qty,10)||1)),
+        level:levelsArr?null:((cat?cat.spicy:x.spicy)?Math.min(lvl.length-1,Math.max(0,parseInt(x.level,10)||0)):null),
+        levels:levelsArr,
+        note:sanitizeLine(x.note).slice(0,180)
+      };
+    });
+  }catch{return[]}
+}
+function saveCart(){writeStore(STORAGE_KEY,JSON.stringify(cart))}
+function loadCustomer(){try{const s=JSON.parse(readStore(CUSTOMER_KEY)||"{}");if(s.nama)nama.value=s.nama;if(s.layanan&&s.layanan!=="Makan di tempat (Dine-in)")layanan.value=s.layanan;if(s.bayar)bayar.value=s.bayar;if(s.alamat)alamat.value=s.alamat}catch{}}
+function saveCustomer(){writeStore(CUSTOMER_KEY,JSON.stringify({nama:nama.value.trim(),layanan:layanan.value,bayar:bayar.value,alamat:alamat.value.trim()}))}
+["nama","layanan","bayar","alamat"].forEach(id=>{const el=document.getElementById(id);el.addEventListener("change",saveCustomer);el.addEventListener("input",saveCustomer)});
+
+function renderCatalog(group){
+  const target=document.getElementById(group);
+  target.innerHTML=data[group].map(item=>{
+    const lvl=getLevelsForItem(item);
+    let spicyHtml="";
+    if(item.multiLevels){
+      const opts=lvl.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("");
+      spicyHtml=`
+        <div class="rame-grid">
+          ${Array.from({length:item.multiLevels},(_,k)=>`
+            <div class="rame-field">
+              <label for="lvl-${item.id}-${k+1}">Mi ${k+1}:</label>
+              <select id="lvl-${item.id}-${k+1}">${opts}</select>
+            </div>`).join("")}
+        </div>`;
+    }else if(item.spicy){
+      spicyHtml=`
+        <div class="controls" style="margin-bottom:8px">
+          <label for="lvl-${item.id}">Level pedas:</label>
+          <select id="lvl-${item.id}">${lvl.map((l,i)=>`<option value="${i}">${l.name}</option>`).join("")}</select>
+        </div>`;
+    }
+    return `
+      <div class="item">
+        <div class="item-body">
+          <div class="item-title-row">
+            <h3>${item.name}</h3>
+            <span class="price">${rupiah(item.price)}</span>
+          </div>
+          ${item.desc?`<div class="desc">${item.desc}</div>`:`<div class="desc" style="margin-bottom:6px"></div>`}
+          ${spicyHtml}
+          <div class="controls">
+            <label for="qty-${item.id}">Jumlah:</label>
+            <div class="qty-wrap">
+              <button type="button" onclick="changeQty('${item.id}',-1)">−</button>
+              <input id="qty-${item.id}" type="number" min="1" max="99" value="1">
+              <button type="button" onclick="changeQty('${item.id}',1)">+</button>
+            </div>
+          </div>
+          <input class="item-note" id="note-${item.id}" maxlength="180" placeholder="Catatan untuk menu ini (opsional)">
+        </div>
+        <div class="item-right">
+          <div class="item-thumb ${item.img?"":"no-img"}">
+            ${item.img?`<img src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.parentElement.classList.add('no-img')">`:""}
+            <div class="img-fallback">Foto<br>${item.name}</div>
+          </div>
+          <button type="button" class="add" onclick="addItem('${group}','${item.id}')">+ Tambah</button>
+        </div>
+      </div>`;
+  }).join("");
+}
+["paket","makanan","tambahan","minuman"].forEach(renderCatalog);
+
+function changeQty(id,d){const el=document.getElementById("qty-"+id);el.value=Math.max(1,Math.min(99,(parseInt(el.value,10)||1)+d))}
+
+function addItem(group,id){
+  const item=data[group].find(x=>x.id===id);
+  if(!item)return;
+  const qEl=document.getElementById("qty-"+id),nEl=document.getElementById("note-"+id);
+  const qty=Math.max(1,Math.min(99,parseInt(qEl.value,10)||1));
+  const lvl=getLevelsForItem(item);
+  const note=sanitizeLine(nEl.value).slice(0,180);
+
+  let level=null,levelsArr=null;
+  if(item.multiLevels){
+    levelsArr=Array.from({length:item.multiLevels},(_,k)=>
+      Math.min(lvl.length-1,Math.max(0,parseInt(document.getElementById(`lvl-${id}-${k+1}`).value,10)||0))
+    );
+  }else if(item.spicy){
+    level=Math.min(lvl.length-1,Math.max(0,parseInt(document.getElementById("lvl-"+id).value,10)||0));
+  }
+
+  const keyLevels=levelsArr?levelsArr.join(","):String(level);
+  const ex=cart.find(x=>x.id===id&&x.note===note&&(x.levels?x.levels.join(","):String(x.level))===keyLevels);
+  if(ex)ex.qty=Math.min(99,ex.qty+qty);
+  else cart.push({id:item.id,group,name:item.name,price:item.price,portions:item.portions||1,spicy:Boolean(item.spicy),multiLevels:item.multiLevels||0,qty,level,levels:levelsArr,note});
+
+  qEl.value=1;nEl.value="";saveCart();renderCart();showToast(`${item.name} ditambahkan`);
+}
+
+function getCartLevelLabel(x){
+  const cat=findCatalogItem(x.group,x.id),lvl=getLevelsForItem(cat);
+  if(Array.isArray(x.levels)&&x.levels.length){
+    return x.levels.map((v,idx)=>`Mi ${idx+1}: ${lvl[v]?.name||""}`).join(" | ");
+  }
+  return lvl[x.level]?.name||"";
+}
+
+function spicyFeePerItem(x){
+  if(!x.spicy)return 0;
+  const cat=findCatalogItem(x.group,x.id),lvl=getLevelsForItem(cat);
+  if(Array.isArray(x.levels)&&x.levels.length){
+    return x.levels.reduce((s,v)=>s+(lvl[v]?.fee||0),0);
+  }
+  const fee=lvl[x.level]?.fee||0;
+  return cat?.levels?fee:fee*(x.portions||1);
+}
+
+function linePrice(x){return x.price+spicyFeePerItem(x)}
+function updateCartQty(i,d){const it=cart[i];if(!it)return;const n=it.qty+d;if(n<=0)cart.splice(i,1);else it.qty=Math.min(99,n);saveCart();renderCart()}
+function removeItem(i){cart.splice(i,1);saveCart();renderCart()}
+function clearCart(){if(!cart.length)return;cart=[];saveCart();renderCart();showToast("Keranjang dikosongkan")}
+
+function computeTotals(){let subtotalMenu=0,subtotalSpicy=0,count=0;for(const x of cart){subtotalMenu+=x.price*x.qty;subtotalSpicy+=spicyFeePerItem(x)*x.qty;count+=x.qty}return{subtotalMenu,subtotalSpicy,total:subtotalMenu+subtotalSpicy,count}}
+
+function renderCart(){
+  cartItems.innerHTML=cart.length?cart.map((x,i)=>`
+    <div class="cartline">
+      <div class="cartline-top">
+        <div>
+          <strong>${x.name}</strong>
+          <small>${x.spicy?getCartLevelLabel(x)+" • ":""}${rupiah(linePrice(x))} × ${x.qty} = <b>${rupiah(linePrice(x)*x.qty)}</b></small>
+          ${x.note?`<small>Catatan: ${x.note}</small>`:""}
+        </div>
+        <button type="button" class="remove" onclick="removeItem(${i})">×</button>
+      </div>
+      <div class="cartline-actions">
+        <div class="mini-qty">
+          <button type="button" onclick="updateCartQty(${i},-1)">−</button>
+          <span>${x.qty}</span>
+          <button type="button" onclick="updateCartQty(${i},1)">+</button>
+        </div>
+      </div>
+    </div>`).join(""):`<div class="empty">Belum ada menu dipilih.</div>`;
+  const t=computeTotals();
+  subtotalMenu.textContent=rupiah(t.subtotalMenu);
+  subtotalSpicy.textContent=rupiah(t.subtotalSpicy);
+  total.textContent=rupiah(t.total);
+  cartCount.textContent=t.count;
+  fabTotal.textContent=rupiah(t.total);
+}
+
+function openCart(){cartOverlay.classList.add("show");nama.focus()}
+function closeCart(){cartOverlay.classList.remove("show");cartLaunchBtn.focus()}
+function overlayClose(e){if(e.target.id==="cartOverlay")closeCart()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(cartOverlay.classList.contains("show"))closeCart();else if(catOverlay.classList.contains("show"))closeCatPopup()}});
+
+function buildOrderMessage(){
+  const t=computeTotals();
+  const lines=[
+    "*PESANAN YOSIMIE MIE PEDAS*",
+    `Nama: ${sanitizeLine(nama.value)}`,
+    `Layanan: ${layanan.value}`,
+    `Pembayaran: ${bayar.value}`
+  ];
+  if(sanitizeLine(alamat.value))lines.push(`Alamat/Catatan: ${sanitizeLine(alamat.value)}`);
+  lines.push("","*Detail Pesanan*");
+  cart.forEach((x,i)=>{
+    lines.push(`${i+1}. ${x.name} x${x.qty}${x.spicy?" — "+getCartLevelLabel(x):""} | ${rupiah(linePrice(x)*x.qty)}`);
+    if(x.note)lines.push(`   Catatan: ${x.note}`);
+  });
+  lines.push("",`Subtotal Menu: ${rupiah(t.subtotalMenu)}`,`Biaya Level Pedas: ${rupiah(t.subtotalSpicy)}`,`*TOTAL: ${rupiah(t.total)}*`);
+  if(sanitizeLine(catatan.value))lines.push(`Catatan Tambahan: ${sanitizeLine(catatan.value)}`);
+  lines.push("","Mohon konfirmasi pesanan saya. Terima kasih.");
+  return lines.join("\n");
+}
+
+function validateCheckout(){if(!cart.length){showToast("Pilih menu terlebih dahulu");return false}if(!sanitizeLine(nama.value)){showToast("Nama pemesan wajib diisi");nama.focus();return false}saveCustomer();return true}
+function sendWA(){if(!validateCheckout())return;const url=`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(buildOrderMessage())}`;const w=window.open(url,"_blank","noopener,noreferrer");if(!w)window.top.location.href=url}
+async function copyOrderText(){if(!validateCheckout())return;try{await navigator.clipboard.writeText(buildOrderMessage());showToast("Ringkasan pesanan disalin")}catch{showToast("Gagal menyalin otomatis")}}
+
+loadCustomer();renderCart();
+</script>
+</body>
+</html>
